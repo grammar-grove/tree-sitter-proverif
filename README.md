@@ -43,8 +43,6 @@ accepts and ignores. ProVerif reads `(*x` as the start of a comment, so a wildca
 
 - `.m4.pv` templates need the `m4` preprocessor: the macros can expand to any fragment of the language.
 - The untyped `.pi` and Horn clause `.horn` front ends are different languages and are not parsed.
-- CryptoVerif implementation annotations inside processes (`Name[...]{ ... }`) and on declarations are not parsed.
-  They only matter to CryptoVerif's code generator.
 
 ## License
 

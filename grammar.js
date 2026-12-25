@@ -231,16 +231,24 @@ export default grammar({
     decl_cryptoverif: ($) =>
       choice(
         seq("proba", $.ident, optional(seq("(", optional($._opaque_arguments), ")")), optional($.options), "."),
-        seq("letproba", $.ident, optional(seq("(", optional($._opaque_arguments), ")")), "=", $._opaque_formula, "."),
-        seq("implementation", $._opaque_annotations, "."),
+        seq(
+          "letproba",
+          $.ident,
+          optional(seq("(", optional($._opaque_arguments), ")")),
+          "=",
+          repeat1($._opaque_formula),
+          ".",
+        ),
+        seq("implementation", repeat1($._opaque_annotations), "."),
         seq("proof", "{", optional($.proof), "}"),
         seq("def", $.ident, "(", _seq(",", $.typeid), ")", "{", repeat($.decl), "}"),
         seq("expand", $.ident, "(", _seq(",", $.typeid), ")", "."),
       ),
     _opaque_arguments: ($) => token(prec(-1, /[^)]+/)),
-    // A dot inside a number does not end the declaration, nor does one inside a string.
-    _opaque_formula: ($) => token(prec(-1, /([^.]|\.[0-9])+/)),
-    _opaque_annotations: ($) => token(prec(-1, /([^."]|"([^"\\]|\\.)*")+/)),
+    // A dot inside a number does not end the declaration, nor does one inside a string or a comment. The text is split
+    // at whitespace and `(`, where the scanner gets to read a comment.
+    _opaque_formula: ($) => choice(token(prec(-1, /([^.(\s]|\.[0-9])+/)), "("),
+    _opaque_annotations: ($) => choice(token(prec(-1, /([^."(\s]|"([^"\\]|\\.)*")+/)), "("),
     decl_pred: ($) =>
       seq("pred", field("name", $.ident), optional(seq("(", _seq(",", $.typeid), ")")), optional($.options), "."),
     decl_table: ($) => seq("table", field("name", $.ident), "(", _seq(",", $.typeid), ")", "."),
@@ -285,7 +293,7 @@ export default grammar({
       ),
     nidecl: ($) => seq($.ident, optional(seq("among", "(", _seq1(",", $.term), ")"))),
     /* CryptoVerif-only syntax is ignored in ProVerif */
-    proof: ($) => token(prec(-1, /[^}]+/)),
+    proof: ($) => repeat1(choice(token(prec(-1, /([^}("\s]|"([^"\\]|\\.)*")+/)), "(")),
     name: ($) => $.ident,
     value: ($) => choice($.ident, $.int, $.string, "true", "false"),
     string: ($) => token(seq('"', repeat(choice(/[^"\\]/, /\\./)), '"')),
@@ -405,7 +413,8 @@ export default grammar({
         choice(
           seq($.ident, "<-R", $.typeid),
           $.process_input,
-          $.process_output,
+          // CryptoVerif closes an implementation block after an output.
+          seq($.process_output, optional("}")),
           $.process_new,
           seq(choice($.ident, "_"), optional(seq(":", $.typeid)), "<-", $.pterm),
           seq("insert", $.ident, "(", _seq(",", $.pterm), ")"),
@@ -447,8 +456,12 @@ export default grammar({
           optional($._in_process),
         ),
       ),
+    // `Name [x>f, y<g] {` before a process starts a CryptoVerif implementation block, which ProVerif ignores.
+    annotation: ($) =>
+      seq(field("name", $.ident), optional(seq("[", _seq1(",", seq($.ident, choice(">", "<"), $.ident)), "]")), "{"),
     process: ($) =>
       choice(
+        seq($.annotation, $.process),
         prec.right(seq($.process_item, optional(seq(";", $.process)))),
         $.process_final_item,
         $.process_let,

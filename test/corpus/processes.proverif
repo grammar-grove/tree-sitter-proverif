@@ -416,3 +416,44 @@ equivalence
           (ident))
         (pterm
           (ident))))))
+
+================================================================================
+CryptoVerif implementation annotations in a process
+================================================================================
+free c: channel.
+process
+  Client [key>fkey, host<fhost] {
+    in(c, x: bitstring);
+    out(c, x)}; 0
+--------------------------------------------------------------------------------
+
+(source_file
+  (decl
+    (decl_free
+      (ident)
+      (typeid)))
+  (process
+    (annotation
+      (ident)
+      (ident)
+      (ident)
+      (ident)
+      (ident))
+    (process
+      (process_item
+        (process_input
+          (pterm
+            (ident))
+          (pattern
+            (ident)
+            (typeid
+              (ident)))))
+      (process
+        (process_item
+          (process_output
+            (pterm
+              (ident))
+            (pterm
+              (ident))))
+        (process
+          (process_final_item))))))

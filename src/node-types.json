@@ -1,5 +1,31 @@
 [
   {
+    "type": "annotation",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "ident",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "ident",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "binding",
     "named": true,
     "fields": {},
@@ -889,6 +915,10 @@
       "required": true,
       "types": [
         {
+          "type": "annotation",
+          "named": true
+        },
+        {
           "type": "process",
           "named": true
         },
@@ -1171,6 +1201,11 @@
         }
       ]
     }
+  },
+  {
+    "type": "proof",
+    "named": true,
+    "fields": {}
   },
   {
     "type": "pterm",
@@ -1504,6 +1539,10 @@
     "named": false
   },
   {
+    "type": "<",
+    "named": false
+  },
+  {
     "type": "<-",
     "named": false
   },
@@ -1529,6 +1568,10 @@
   },
   {
     "type": "==>",
+    "named": false
+  },
+  {
+    "type": ">",
     "named": false
   },
   {
@@ -1771,10 +1814,6 @@
   {
     "type": "proof",
     "named": false
-  },
-  {
-    "type": "proof",
-    "named": true
   },
   {
     "type": "public_vars",

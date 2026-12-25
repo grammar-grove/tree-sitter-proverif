@@ -770,3 +770,25 @@ proof {
   (decl
     (decl_cryptoverif
       (proof))))
+
+================================================================================
+Comments inside ignored CryptoVerif declarations
+================================================================================
+implementation type key = 64 (* bytes. *); fun enc = "e.f" (* see 2.1. *).
+letproba adv(time) = 2.0 * (* cf. Lemma. *) time.
+proof { (* } *) crypto ind_cpa(enc) }
+--------------------------------------------------------------------------------
+
+(source_file
+  (decl
+    (decl_cryptoverif
+      (comment)
+      (comment)))
+  (decl
+    (decl_cryptoverif
+      (ident)
+      (comment)))
+  (decl
+    (decl_cryptoverif
+      (comment)
+      (proof))))

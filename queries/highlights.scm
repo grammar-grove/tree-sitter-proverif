@@ -8,6 +8,10 @@
 ; CryptoVerif-only opaque block
 (proof) @comment.unused
 
+; CryptoVerif implementation block, ignored by ProVerif
+(annotation
+  name: (ident) @module)
+
 ;; Types
 (type_def
   name: (ident) @type)
