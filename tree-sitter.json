@@ -1,0 +1,31 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "proverif",
+      "camelcase": "ProVerif",
+      "title": "ProVerif",
+      "scope": "source.proverif",
+      "path": ".",
+      "file-types": ["pv", "pvl"],
+      "highlights": "queries/highlights.scm",
+      "tags": "queries/tags.scm",
+      "injection-regex": "^proverif$"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "ProVerif's typed pi calculus grammar for tree-sitter",
+    "authors": [
+      {
+        "name": "Marian Buschsieweke",
+        "email": "marian.buschsieweke@posteo.net",
+        "url": "https://mari-bu.de/"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/grammar-grove/tree-sitter-proverif"
+    }
+  }
+}

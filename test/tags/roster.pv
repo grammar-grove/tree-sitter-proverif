@@ -1,0 +1,19 @@
+type lantern.
+(*   ^ definition.class *)
+const dry_dock: tidemark.
+(*    ^ definition.constant *)
+free foghorn: tidemark.
+(*   ^ definition.variable *)
+fun crate(cargo): parcel.
+(*  ^ definition.function *)
+event departed(captain).
+(*    ^ definition.function *)
+pred seaworthy(hull).
+(*   ^ definition.function *)
+table logbook(captain).
+(*    ^ definition.class *)
+letfun trim(sail: canvas) = sail.
+(*     ^ definition.function *)
+let Keeper(lamp: canvas) = out(beacon, lamp).
+(*  ^ definition.function *)
+process Keeper(dry_dock)

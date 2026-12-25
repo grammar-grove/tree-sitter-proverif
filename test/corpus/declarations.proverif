@@ -1,0 +1,772 @@
+================================================================================
+type declarations with options
+================================================================================
+
+type lantern.
+type tidemark [bounded, fixed].
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (decl
+    (type_def
+      (ident)))
+  (decl
+    (type_def
+      (ident)
+      (options
+        (option)
+        (option)))))
+
+================================================================================
+channels, free names and constants
+================================================================================
+
+channel quay, jetty.
+free foghorn, buoy: channel [private].
+const dry_dock: tidemark [data].
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (decl
+    (decl_channel
+      (ident)
+      (ident)))
+  (decl
+    (decl_free
+      (ident)
+      (ident)
+      (typeid)
+      (options
+        (option))))
+  (decl
+    (decl_const
+      (ident)
+      (typeid
+        (ident))
+      (options
+        (option)))))
+
+================================================================================
+constructors
+================================================================================
+
+fun crate(cargo, padlock): parcel.
+fun knell(): chime [data, typeConverter].
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (decl
+    (function_def
+      (ident)
+      (typeid
+        (ident))
+      (typeid
+        (ident))
+      (typeid
+        (ident))))
+  (decl
+    (function_def
+      (ident)
+      (typeid
+        (ident))
+      (options
+        (option)
+        (option)))))
+
+================================================================================
+destructor rules
+================================================================================
+
+reduc forall freight: cargo, lk: padlock; uncrate(crate(freight, lk), lk) = freight.
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (decl
+    (eqlist
+      (typedecl
+        (ident)
+        (typeid
+          (ident))
+        (ident)
+        (typeid
+          (ident)))
+      (equality
+        (term
+          (term_function_call
+            (ident)
+            (term
+              (term_function_call
+                (ident)
+                (term
+                  (ident))
+                (term
+                  (ident))))
+            (term
+              (ident))))
+        (term
+          (ident))))))
+
+================================================================================
+destructor with failure cases
+================================================================================
+
+fun hoist(flag, cargo): cargo
+reduc forall keel: cargo; hoist(up, keel) = keel
+otherwise forall pennant: flag or fail, keel: cargo; hoist(pennant, keel) = fail.
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (decl
+    (function_def
+      (ident)
+      (typeid
+        (ident))
+      (typeid
+        (ident))
+      (typeid
+        (ident))
+      (mayfailreduc
+        (failtypedecl
+          (ident)
+          (typeid
+            (ident)))
+        (mayfailequality
+          (ident)
+          (mayfailterm
+            (term
+              (ident)))
+          (mayfailterm
+            (term
+              (ident)))
+          (mayfailterm
+            (term
+              (ident))))
+        (failtypedecl
+          (ident)
+          (typeid
+            (ident))
+          (ident)
+          (typeid
+            (ident)))
+        (mayfailequality
+          (ident)
+          (mayfailterm
+            (term
+              (ident)))
+          (mayfailterm
+            (term
+              (ident)))
+          (mayfailterm
+            (term)))))))
+
+================================================================================
+equations
+================================================================================
+
+equation forall p: scalar, q: scalar;
+  blend(lift(p), q) = blend(lift(q), p).
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (decl
+    (eqlist
+      (typedecl
+        (ident)
+        (typeid
+          (ident))
+        (ident)
+        (typeid
+          (ident)))
+      (equality
+        (term
+          (term_function_call
+            (ident)
+            (term
+              (term_function_call
+                (ident)
+                (term
+                  (ident))))
+            (term
+              (ident))))
+        (term
+          (term_function_call
+            (ident)
+            (term
+              (term_function_call
+                (ident)
+                (term
+                  (ident))))
+            (term
+              (ident))))))))
+
+================================================================================
+macro with parameters that may fail
+================================================================================
+
+letfun steer(port_side: flag or fail, east: knot, west: knot) = if port_side then east else west.
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (decl
+    (function_macro_def
+      (ident)
+      (typedecl
+        (ident)
+        (typeid
+          (ident))
+        (ident)
+        (typeid
+          (ident))
+        (ident)
+        (typeid
+          (ident)))
+      (pterm
+        (pterm
+          (ident))
+        (pterm
+          (ident))
+        (pterm
+          (ident))))))
+
+================================================================================
+macros with empty parameter lists
+================================================================================
+
+let Moored() = 0.
+letfun anchorage() = 0.
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (decl
+    (decl_process_macro
+      (ident)
+      (process
+        (process_final_item))))
+  (decl
+    (function_macro_def
+      (ident)
+      (pterm
+        (nat)))))
+
+================================================================================
+predicates tables and events
+================================================================================
+
+pred seaworthy(hull).
+table logbook(captain, voyage).
+event departed(captain, voyage).
+event becalmed.
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (decl
+    (decl_pred
+      (ident)
+      (typeid
+        (ident))))
+  (decl
+    (decl_table
+      (ident)
+      (typeid
+        (ident))
+      (typeid
+        (ident))))
+  (decl
+    (decl_event
+      (ident)
+      (typeid
+        (ident))
+      (typeid
+        (ident))))
+  (decl
+    (decl_event
+      (ident))))
+
+================================================================================
+settings
+================================================================================
+
+set reconstructTrace = false.
+set ledger = "brief".
+set tideLimit = -7.
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (decl
+    (name
+      (ident))
+    (value))
+  (decl
+    (name
+      (ident))
+    (value
+      (string)))
+  (decl
+    (name
+      (ident))
+    (value
+      (int))))
+
+================================================================================
+secrecy and putbegin queries
+================================================================================
+
+query secret chart_key [reachability]; putbegin event: departed, becalmed;
+  mess(quay, new manifest) phase 2.
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (decl
+    (decl_query
+      (query
+        (ident)
+        (options
+          (option))
+        (ident)
+        (ident)
+        (gterm
+          (gterm_function_call
+            (ident)
+            (gterm
+              (ident))
+            (gterm
+              (ident))
+            (nat)))))))
+
+================================================================================
+correspondence query
+================================================================================
+
+query mate: captain, trip: voyage, moment: tide;
+  inj-event(arrived(mate, trip))@moment ==> inj-event(sailed(mate, trip)) && (mate <> pirate || trip = maiden)
+  public_vars lantern_key.
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (decl
+    (decl_query
+      (typedecl
+        (ident)
+        (typeid
+          (ident))
+        (ident)
+        (typeid
+          (ident))
+        (ident)
+        (typeid
+          (ident)))
+      (query
+        (gterm
+          (gterm
+            (gterm
+              (gterm_function_call
+                (ident)
+                (gterm
+                  (ident))
+                (gterm
+                  (ident))))
+            (ident))
+          (gterm
+            (gterm
+              (gterm
+                (gterm_function_call
+                  (ident)
+                  (gterm
+                    (ident))
+                  (gterm
+                    (ident)))))
+            (infix)
+            (gterm
+              (gterm
+                (gterm
+                  (gterm
+                    (ident))
+                  (infix)
+                  (gterm
+                    (ident)))
+                (infix)
+                (gterm
+                  (gterm
+                    (ident))
+                  (infix)
+                  (gterm
+                    (ident)))))))
+        (ident)))))
+
+================================================================================
+query with bindings
+================================================================================
+
+query s: seed; y <- stretch(s); let box = stow(y) in event(shipped(box, new ballast[u = s; !2 = s])) ==> false.
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (decl
+    (decl_query
+      (typedecl
+        (ident)
+        (typeid
+          (ident)))
+      (query
+        (gterm
+          (ident)
+          (gterm
+            (gterm_function_call
+              (ident)
+              (gterm
+                (ident))))
+          (gterm
+            (ident)
+            (gterm
+              (gterm_function_call
+                (ident)
+                (gterm
+                  (ident))))
+            (gterm
+              (gterm
+                (gterm
+                  (gterm_function_call
+                    (ident)
+                    (gterm
+                      (ident))
+                    (gterm
+                      (ident)
+                      (binding
+                        (ident)
+                        (gterm
+                          (ident))
+                        (nat)
+                        (gterm
+                          (ident)))))))
+              (gterm
+                (ident)))))))))
+
+================================================================================
+lemmas restrictions and axioms
+================================================================================
+
+restriction w: watch; event(rung(w)) && event(rung(w)) ==> w = w.
+lemma depth: nat; event(sounded(depth)) ==> depth > 3 for { public_vars lantern_key };
+  event(grounded(depth)) ==> depth >= 2.
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (decl
+    (typedecl
+      (ident)
+      (typeid
+        (ident)))
+    (lemma
+      (gterm
+        (gterm
+          (gterm
+            (gterm
+              (gterm_function_call
+                (ident)
+                (gterm
+                  (ident)))))
+          (infix)
+          (gterm
+            (gterm
+              (gterm_function_call
+                (ident)
+                (gterm
+                  (ident))))))
+        (gterm
+          (gterm
+            (ident))
+          (infix)
+          (gterm
+            (ident))))))
+  (decl
+    (typedecl
+      (ident)
+      (typeid
+        (ident)))
+    (lemma
+      (gterm
+        (gterm
+          (gterm
+            (gterm_function_call
+              (ident)
+              (gterm
+                (ident)))))
+        (gterm
+          (gterm
+            (ident))
+          (infix)
+          (gterm
+            (nat))))
+      (ident)
+      (lemma
+        (gterm
+          (gterm
+            (gterm
+              (gterm_function_call
+                (ident)
+                (gterm
+                  (ident)))))
+          (gterm
+            (gterm
+              (ident))
+            (infix)
+            (gterm
+              (nat))))))))
+
+================================================================================
+noninterference and weak secrets
+================================================================================
+
+noninterf combination among (brass, copper), pepper.
+weaksecret combination.
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (decl
+    (nidecl
+      (ident)
+      (term
+        (ident))
+      (term
+        (ident)))
+    (nidecl
+      (ident)))
+  (decl
+    (ident)))
+
+================================================================================
+not declarations
+================================================================================
+
+not z: padlock; mess(jetty, z).
+not mess(quay, new skeleton_key).
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (decl
+    (typedecl
+      (ident)
+      (typeid
+        (ident)))
+    (gterm
+      (gterm_function_call
+        (ident)
+        (gterm
+          (ident))
+        (gterm
+          (ident)))))
+  (decl
+    (gterm
+      (gterm_function_call
+        (ident)
+        (gterm
+          (ident))
+        (gterm
+          (ident))))))
+
+================================================================================
+selection functions
+================================================================================
+
+nounif z: padlock; attacker(seal_wax( *z)) / -900.
+select c: captain; y <- seal_wax(c); mess(jetty, y) phase 4 / 6 [hypothesis, inductionOn = c].
+noselect table(berth( *c, 3)).
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (decl
+    (typedecl
+      (ident)
+      (typeid
+        (ident)))
+    (nounifdecl
+      (gformat_function_call
+        (ident)
+        (gformat
+          (gformat_function_call
+            (ident)
+            (gformat
+              (ident))))))
+    (int))
+  (decl
+    (typedecl
+      (ident)
+      (typeid
+        (ident)))
+    (nounifdecl
+      (ident)
+      (gformat
+        (gformat_function_call
+          (ident)
+          (gformat
+            (ident))))
+      (nounifdecl
+        (gformat_function_call
+          (ident)
+          (gformat
+            (ident))
+          (gformat
+            (ident)))
+        (nat)))
+    (int)
+    (nounifoption)
+    (nounifoption
+      (ident)))
+  (decl
+    (nounifdecl
+      (gformat
+        (gformat_function_call
+          (ident)
+          (gformat
+            (ident))
+          (gformat
+            (nat)))))))
+
+================================================================================
+clauses and elimtrue
+================================================================================
+
+clauses
+  forall g: cargo; afloat(g) -> afloat(varnish(g));
+  afloat(raft) <-> spotted(raft).
+elimtrue g: cargo or fail; afloat(g).
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (decl
+    (clauses
+      (failtypedecl
+        (ident)
+        (typeid
+          (ident)))
+      (clause
+        (term
+          (term_function_call
+            (ident)
+            (term
+              (ident))))
+        (term
+          (term_function_call
+            (ident)
+            (term
+              (term_function_call
+                (ident)
+                (term
+                  (ident)))))))
+      (clauses
+        (clause
+          (term
+            (term_function_call
+              (ident)
+              (term
+                (ident))))
+          (term
+            (term_function_call
+              (ident)
+              (term
+                (ident))))))))
+  (decl
+    (failtypedecl
+      (ident)
+      (typeid
+        (ident)))
+    (term
+      (term_function_call
+        (ident)
+        (term
+          (ident))))))
+
+================================================================================
+parameters and probabilities
+================================================================================
+
+param voyages [noninteractive].
+proba Pstorm.
+letproba Pwreck(w) = 0.25 * w.
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (decl
+    (ident)
+    (options
+      (option)))
+  (decl
+    (decl_cryptoverif
+      (ident)))
+  (decl
+    (decl_cryptoverif
+      (ident))))
+
+================================================================================
+game definitions
+================================================================================
+
+def Seal(wax, stamp) {
+  fun emboss(cargo, wax): stamp.
+}
+expand Seal(beeswax, crest).
+implementation type wax = "Wax.t" [serial = "w.x"].
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (decl
+    (decl_cryptoverif
+      (ident)
+      (typeid
+        (ident))
+      (typeid
+        (ident))
+      (decl
+        (function_def
+          (ident)
+          (typeid
+            (ident))
+          (typeid
+            (ident))
+          (typeid
+            (ident))))))
+  (decl
+    (decl_cryptoverif
+      (ident)
+      (typeid
+        (ident))
+      (typeid
+        (ident))))
+  (decl
+    (decl_cryptoverif)))
+
+================================================================================
+proof block
+================================================================================
+
+proof {
+  crypto ind_cpa(crate);
+  simplify
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (decl
+    (decl_cryptoverif
+      (proof))))

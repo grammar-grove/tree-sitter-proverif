@@ -1,0 +1,418 @@
+================================================================================
+inputs and outputs with patterns
+================================================================================
+
+process
+  in(quay, (=ahoy, stamp: tidemark, _: padlock, bundle(_, freight: cargo)));
+  out(jetty, (stamp, freight))
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (process
+    (process_item
+      (process_input
+        (pterm
+          (ident))
+        (pattern
+          (pattern
+            (pterm
+              (ident)))
+          (pattern
+            (ident)
+            (typeid
+              (ident)))
+          (pattern
+            (typeid
+              (ident)))
+          (pattern
+            (ident)
+            (pattern)
+            (pattern
+              (ident)
+              (typeid
+                (ident)))))))
+    (process
+      (process_item
+        (process_output
+          (pterm
+            (ident))
+          (pterm
+            (pterm
+              (ident))
+            (pterm
+              (ident))))))))
+
+================================================================================
+let with failure branch
+================================================================================
+
+process
+  let (mate: captain, =trip) = unroll(scroll) in out(quay, mate) else out(jetty, trip)
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (process
+    (process_let
+      (pattern
+        (pattern
+          (ident)
+          (typeid
+            (ident)))
+        (pattern
+          (pterm
+            (ident))))
+      (pterm
+        (pterm_function_call
+          (ident)
+          (pterm
+            (ident))))
+      (process
+        (process_item
+          (process_output
+            (pterm
+              (ident))
+            (pterm
+              (ident)))))
+      (process
+        (process_item
+          (process_output
+            (pterm
+              (ident))
+            (pterm
+              (ident))))))))
+
+================================================================================
+conditionals bind else to the nearest if
+================================================================================
+
+process if wind = calm then if tide <> ebb then 0 else yield
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (process
+    (pterm
+      (pterm
+        (ident))
+      (infix)
+      (pterm
+        (ident)))
+    (process
+      (pterm
+        (pterm
+          (ident))
+        (infix)
+        (pterm
+          (ident)))
+      (process
+        (process_final_item))
+      (process
+        (process_final_item)))))
+
+================================================================================
+bounded replication and foreach
+================================================================================
+
+process
+  (! w <= Watches in(quay, bell: knot); 0) | (foreach r <= Rowers do out(jetty, r))
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (process
+    (process_replication
+      (process
+        (process
+          (process_replication
+            (ident)
+            (ident)
+            (process
+              (process_item
+                (process_input
+                  (pterm
+                    (ident))
+                  (pattern
+                    (ident)
+                    (typeid
+                      (ident)))))
+              (process
+                (process_final_item))))))
+      (process
+        (process
+          (process_foreach
+            (ident)
+            (ident)
+            (process
+              (process_item
+                (process_output
+                  (pterm
+                    (ident))
+                  (pterm
+                    (ident)))))))))))
+
+================================================================================
+tables
+================================================================================
+
+process
+  insert logbook(mate, trip);
+  get logbook(=mate, entry) suchthat signed(entry) [noncausal] in out(quay, entry) else 0
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (process
+    (process_item
+      (ident)
+      (pterm
+        (ident))
+      (pterm
+        (ident)))
+    (process
+      (process_get
+        (ident)
+        (pattern
+          (pterm
+            (ident)))
+        (pattern
+          (ident))
+        (pterm
+          (pterm_function_call
+            (ident)
+            (pterm
+              (ident))))
+        (options
+          (option))
+        (process
+          (process_item
+            (process_output
+              (pterm
+                (ident))
+              (pterm
+                (ident)))))
+        (process
+          (process_final_item))))))
+
+================================================================================
+events phases and synchronisation
+================================================================================
+
+process
+  new flare[u, v]: signal;
+  event departed(mate, flare);
+  phase 3;
+  sync 4 [muster];
+  Lookout(flare) [sync: tag prefix crow]
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (process
+    (process_item
+      (process_new
+        (ident)
+        (ident)
+        (ident)
+        (typeid
+          (ident))))
+    (process
+      (process_item
+        (ident)
+        (pterm
+          (ident))
+        (pterm
+          (ident)))
+      (process
+        (process_item
+          (nat))
+        (process
+          (process_item
+            (nat)
+            (tag
+              (ident)))
+          (process
+            (process_final_item
+              (process_function_call
+                (ident)
+                (pterm
+                  (ident))
+                (ident)
+                (ident)
+                (ident)))))))))
+
+================================================================================
+assignments and random sampling
+================================================================================
+
+process
+  salt <-R brine;
+  cask: padlock <- forge(salt);
+  let depth: knot suchthat shallow(depth) in out(quay, depth)
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (process
+    (process_item
+      (ident)
+      (typeid
+        (ident)))
+    (process
+      (process_item
+        (ident)
+        (typeid
+          (ident))
+        (pterm
+          (pterm_function_call
+            (ident)
+            (pterm
+              (ident)))))
+      (process
+        (process_let
+          (typedecl
+            (ident)
+            (typeid
+              (ident)))
+          (pterm
+            (pterm_function_call
+              (ident)
+              (pterm
+                (ident))))
+          (process
+            (process_item
+              (process_output
+                (pterm
+                  (ident))
+                (pterm
+                  (ident))))))))))
+
+================================================================================
+term operators
+================================================================================
+
+process
+  let port = choice[red, green] in
+  let gap = diff[span + 2, 3 + span] in
+  out(jetty, (not(port = gap) && red < green || span >= gap, 2-proj-hoard(port)))
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (process
+    (process_let
+      (pattern
+        (ident))
+      (pterm
+        (pterm
+          (ident))
+        (pterm
+          (ident)))
+      (process
+        (process_let
+          (pattern
+            (ident))
+          (pterm
+            (pterm
+              (pterm
+                (ident))
+              (nat))
+            (pterm
+              (nat)
+              (pterm
+                (ident))))
+          (process
+            (process_item
+              (process_output
+                (pterm
+                  (ident))
+                (pterm
+                  (pterm
+                    (pterm
+                      (pterm
+                        (pterm
+                          (pterm
+                            (ident))
+                          (infix)
+                          (pterm
+                            (ident))))
+                      (infix)
+                      (pterm
+                        (pterm
+                          (ident))
+                        (infix)
+                        (pterm
+                          (ident))))
+                    (infix)
+                    (pterm
+                      (pterm
+                        (ident))
+                      (infix)
+                      (pterm
+                        (ident))))
+                  (pterm
+                    (projection)
+                    (pterm
+                      (ident))))))))))))
+
+================================================================================
+term level constructs
+================================================================================
+
+process
+  out(quay, new coin: doubloon; event minted(coin); insert vault(coin); if solid then coin else scrap)
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (process
+    (process_item
+      (process_output
+        (pterm
+          (ident))
+        (pterm
+          (ident)
+          (typeid
+            (ident))
+          (pterm
+            (ident)
+            (pterm
+              (ident))
+            (pterm
+              (ident)
+              (pterm
+                (ident))
+              (pterm
+                (pterm
+                  (ident))
+                (pterm
+                  (ident))
+                (pterm
+                  (ident))))))))))
+
+================================================================================
+observational equivalence
+================================================================================
+
+equivalence
+  out(jetty, rum)
+  out(jetty, grog).
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (process
+    (process_item
+      (process_output
+        (pterm
+          (ident))
+        (pterm
+          (ident)))))
+  (process
+    (process_item
+      (process_output
+        (pterm
+          (ident))
+        (pterm
+          (ident))))))

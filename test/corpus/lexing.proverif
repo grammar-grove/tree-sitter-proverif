@@ -1,0 +1,164 @@
+================================================================================
+nested comment
+================================================================================
+
+(* log (* margin note *) log again *)
+type sextant.
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (comment)
+  (decl
+    (type_def
+      (ident))))
+
+================================================================================
+comment ending in several stars
+================================================================================
+
+(* starboard ** port **)
+type sextant.
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (comment)
+  (decl
+    (type_def
+      (ident))))
+
+================================================================================
+integers in process terms
+================================================================================
+
+process out(mast, 5) | ! in(hold, k: knot); out(deck, (7, k))
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (process
+    (process_replication
+      (process
+        (process_item
+          (process_output
+            (pterm
+              (ident))
+            (pterm
+              (nat)))))
+      (process
+        (process_replication
+          (process
+            (process_item
+              (process_input
+                (pterm
+                  (ident))
+                (pattern
+                  (ident)
+                  (typeid
+                    (ident)))))
+            (process
+              (process_item
+                (process_output
+                  (pterm
+                    (ident))
+                  (pterm
+                    (pterm
+                      (nat))
+                    (pterm
+                      (ident))))))))))))
+
+================================================================================
+subtraction without spaces
+================================================================================
+
+process out(mast, fathoms-3)
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (process
+    (process_item
+      (process_output
+        (pterm
+          (ident))
+        (pterm
+          (pterm
+            (ident))
+          (nat))))))
+
+================================================================================
+replication binds tighter than parallel composition
+================================================================================
+
+process !Keeper | Pilot | Cook
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (process
+    (process_replication
+      (process
+        (process_replication
+          (process
+            (process_final_item
+              (ident)))))
+      (process
+        (process_replication
+          (process
+            (process_final_item
+              (ident)))
+          (process
+            (process_final_item
+              (ident))))))))
+
+================================================================================
+a restriction extends over parallel composition
+================================================================================
+
+process new flare: signal; out(mast, flare) | in(hold, seen: signal)
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (process
+    (process_item
+      (process_new
+        (ident)
+        (typeid
+          (ident))))
+    (process
+      (process_replication
+        (process
+          (process_item
+            (process_output
+              (pterm
+                (ident))
+              (pterm
+                (ident)))))
+        (process
+          (process_item
+            (process_input
+              (pterm
+                (ident))
+              (pattern
+                (ident)
+                (typeid
+                  (ident))))))))))
+
+================================================================================
+unclosed comments are one error
+================================================================================
+
+free beacon: channel.
+(* adrift (* further
+(* furthest
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (decl
+    (decl_free
+      (ident)
+      (typeid)))
+  (ERROR))

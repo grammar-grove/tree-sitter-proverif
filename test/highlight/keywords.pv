@@ -1,0 +1,7 @@
+(* lighthouse (* keeper *) roster *)
+(* <- comment *)
+
+free beacon: channel.
+(* <- keyword *)
+process if oil <> wick then out(beacon, oil)
+(*             ^ keyword.operator *)
